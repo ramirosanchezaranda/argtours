@@ -1,26 +1,185 @@
 @import "tailwindcss";
 
+/* Font imports for Violet Sans */
+@font-face {
+  font-family: 'Violet Sans';
+  src: url('/fonts/VioletSans-Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Violet Sans';
+  src: url('/fonts/VioletSans-Regular.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Violet Sans';
+  src: url('/fonts/VioletSans-Regular.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Legacy font definitions - kept for backward compatibility */
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('/fonts/SuisseIntl-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Suisse Intl';
+  src: url('/fonts/SuisseIntl-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Editorial Old';
+  src: url('/fonts/EditorialOld-Ultralight.woff2') format('woff2');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color scheme */
+  --background: #FFFFFF;
+  --foreground: #1A1E27;
+  --accent-orange: #cfb80c;
+  --accent-blue: #4ECDC4;
+  --light-gray: #F5F5F5;
+  --mid-gray: #E0E0E0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Violet Sans', 'Suisse Intl', sans-serif;
+  line-height: 1.6;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/images/background-page.gif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: repeat;
+  opacity: 0.85;
+  z-index: -5;
+  pointer-events: none;
+}
+
+h1, h2, h3 {
+  font-family: 'Editorial Old', sans-serif;
+  font-weight: 200;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+/* Brutalist Components */
+.brutalist-container {
+  border: 2px solid var(--foreground);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.brutalist-container:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 var(--foreground);
+}
+
+.inverted-radius {
+  border-radius: 20px;
+  mask-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0H0V20H20V0Z' fill='white'/%3E%3C/svg%3E");
+  mask-size: 20px 20px;
+  mask-position: bottom right;
+  -webkit-mask-composite: source-out;
+  mask-composite: subtract;
+}
+
+.accent-btn {
+  background-color: var(--accent-orange);
+  color: white;
+  padding: 12px 24px;
+  border: 2px solid var(--foreground);
+  font-family: 'Suisse Intl', sans-serif;
+  font-weight: 400;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.accent-btn:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 4px 4px 0 var(--foreground);
+}
+
+/* Animation classes */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Vanguard layout classes */
+.vanguard-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 20px;
+  position: relative;
+}
+
+.diagonal-section {
+  transform: skew(-5deg);
+}
+
+.diagonal-section > * {
+  transform: skew(5deg);
+}
+
+/* Custom grid items positioning */
+.grid-item-offset-right {
+  margin-left: 15%;
+}
+
+.grid-item-offset-left {
+  margin-right: 15%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .vanguard-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .grid-item-offset-right,
+  .grid-item-offset-left {
+    margin-left: 0;
+    margin-right: 0;
+  }
 }
