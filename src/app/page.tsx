@@ -1,7 +1,6 @@
 "use client"
 
 import React from 'react';
-import Head from 'next/head';
 import { motion, useScroll } from 'framer-motion';
 
 // Import components
@@ -18,11 +17,6 @@ export default function Home() {
 
   return (
     <>
-      <Head>
-        <title>ArgentinaTours - Descubre Argentina a Precios Accesibles</title>
-        <meta name="description" content="Tours personalizados por toda Argentina con experiencias auténticas a precios accesibles." />
-      </Head>
-
       {/* Progress bar using framer-motion */}
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-[#FFC935] z-50 origin-left"

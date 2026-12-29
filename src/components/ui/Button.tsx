@@ -7,7 +7,7 @@ interface ButtonProps {
   children: React.ReactNode;
   variant?: 'primary' | 'secondary';
   className?: string;
-  onClick?: () => void;
+  href: string;
 }
 
 // Button component with subtle animation effect
@@ -15,7 +15,7 @@ const Button = ({
   children, 
   variant = 'primary', 
   className = '',
-  onClick 
+  href
 }: ButtonProps) => {
   
   // Animation variants
@@ -40,16 +40,16 @@ const Button = ({
   };
   
   return (
-    <motion.button
+    <motion.a
       className={`${baseClass} ${variantClasses[variant]} ${className}`}
-      onClick={onClick}
+      href={href}
       initial="initial"
       whileHover="hover"
       whileTap="tap"
       variants={buttonVariants}
     >
       {children}
-    </motion.button>
+    </motion.a>
   );
 };
 

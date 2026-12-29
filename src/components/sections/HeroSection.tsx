@@ -81,8 +81,8 @@ const HeroSection = () => {
               className="flex flex-col sm:flex-row gap-4"
               variants={itemVariants}
             >
-              <Button className="brutalist-container">Descubrir Tours</Button>
-              <Button variant="secondary" className="brutalist-container">Ver Precios</Button>
+              <Button href="#destinos" className="brutalist-container text-center">Descubrir Tours</Button>
+              <Button href="#precios" variant="secondary" className="brutalist-container text-center">Ver Precios</Button>
             </motion.div>
           </motion.div>
           

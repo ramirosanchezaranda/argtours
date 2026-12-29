@@ -30,15 +30,13 @@ const Footer = () => {
   const footerSections = [
     {
       title: 'Destinos',
+      href: '#destinos',
       links: ['Patagonia', 'Buenos Aires', 'Mendoza', 'Iguazú', 'Salta', 'Córdoba']
     },
     {
       title: 'Experiencias',
+      href: '#experiencias',
       links: ['Tours gastronómicos', 'Aventuras', 'Cultura & Historia', 'Naturaleza', 'City tours']
-    },
-    {
-      title: 'Compañía',
-      links: ['Sobre nosotros', 'Equipo', 'Testimonios', 'Blog', 'Contacto']
     }
   ];
   
@@ -50,7 +48,7 @@ const Footer = () => {
       
       <div className="container mx-auto px-4 md:px-8">
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12"
           initial="initial"
           animate="animate"
           variants={containerVariants}
@@ -63,19 +61,6 @@ const Footer = () => {
             <p className="font-['Violet_Sans'] font-light text-white/80 mb-6 max-w-xs">
               Tours personalizados con experiencias auténticas a precios accesibles por toda Argentina.
             </p>
-            <div className="flex space-x-4">
-              {/* Social media icons */}
-              {['facebook', 'twitter', 'instagram'].map(social => (
-                <a 
-                  key={social} 
-                  href="#" 
-                  className="w-10 h-10 border border-white/20 flex items-center justify-center hover:bg-[#FFC935] transition-colors"
-                >
-                  <span className="sr-only">{social}</span>
-                  <div className="w-5 h-5 bg-white/80"></div>
-                </a>
-              ))}
-            </div>
           </motion.div>
           
           {/* Nav sections */}
@@ -88,7 +73,7 @@ const Footer = () => {
                 {section.links.map(link => (
                   <li key={link}>
                     <a 
-                      href="#" 
+                      href={section.href} 
                       className="font-['Violet_Sans'] font-light text-white/80 hover:text-white hover:pl-2 transition-all"
                     >
                       {link}
@@ -111,17 +96,6 @@ const Footer = () => {
             <p className="font-['Violet_Sans'] font-light text-white/60 text-sm mb-4 md:mb-0">
               {new Date().getFullYear()} ArgentinaTours. Todos los derechos reservados.
             </p>
-            <div className="flex space-x-6">
-              <a href="#" className="font-['Violet_Sans'] font-light text-white/60 text-sm hover:text-white">
-                Términos & Condiciones
-              </a>
-              <a href="#" className="font-['Violet_Sans'] font-light text-white/60 text-sm hover:text-white">
-                Privacidad
-              </a>
-              <a href="#" className="font-['Violet_Sans'] font-light text-white/60 text-sm hover:text-white">
-                Cookies
-              </a>
-            </div>
           </div>
         </motion.div>
       </div>
