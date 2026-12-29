@@ -26,30 +26,6 @@
 }
 
 /* Legacy font definitions - kept for backward compatibility */
-@font-face {
-  font-family: 'Suisse Intl';
-  src: url('/fonts/SuisseIntl-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Suisse Intl';
-  src: url('/fonts/SuisseIntl-Light.woff2') format('woff2');
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Editorial Old';
-  src: url('/fonts/EditorialOld-Ultralight.woff2') format('woff2');
-  font-weight: 200;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* Color scheme */
   --background: #FFFFFF;
@@ -183,3 +159,6 @@ h1, h2, h3 {
     margin-right: 0;
   }
 }
+
+/* Las cajas desplazadas no deben ensanchar la página en el celular */
+html { overflow-x: clip; }
